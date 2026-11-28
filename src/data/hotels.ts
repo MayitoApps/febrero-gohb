@@ -3,6 +3,15 @@ export type FilterCategory =
   | "Escapadas de Carretera"
   | "Experiencias en CDMX";
 
+export interface PackageSummary {
+  precioPrincipal: string;
+  precioDetalle: string;
+  apartado?: string;
+  duracionHorarios: string;
+  extrasOpcional?: string;
+  whatsappEtiqueta?: string;
+}
+
 export interface Experience {
   id: string;
   titulo: string;
@@ -12,6 +21,7 @@ export interface Experience {
   incluyeTekstCompleto: string;
   incluyeLista: string[];
   imagen: string;
+  paqueteResumen?: PackageSummary;
 }
 
 export interface PackingHints {
@@ -45,9 +55,20 @@ export const WHATSAPP_DISPLAY = "+52 55 7455 5091";
 
 export function buildExperienceWhatsAppUrl(
   hotelNombre: string,
-  experienciaTitulo: string
+  experienciaTitulo: string,
+  paqueteResumen?: PackageSummary
 ): string {
-  const mensajePersonalizado = `Hola Grupo Orgánico, me interesa apartar un folio de la campaña 'El Tiempo Que Nos Debemos' para la experiencia '${experienciaTitulo}' en ${hotelNombre}. ¿Me podrían compartir disponibilidad y pasos para reservar?`;
+  const detalleParts = paqueteResumen
+    ? [
+        paqueteResumen.precioPrincipal,
+        paqueteResumen.apartado
+          ? `Apartado ${paqueteResumen.apartado}`
+          : null,
+      ].filter(Boolean)
+    : [];
+  const detallePaquete =
+    detalleParts.length > 0 ? ` (${detalleParts.join(" · ")})` : "";
+  const mensajePersonalizado = `Hola Grupo Orgánico, me interesa adquirir el paquete '${experienciaTitulo}'${detallePaquete} en ${hotelNombre} dentro de la campaña 'El Tiempo Que Nos Debemos'. ¿Me comparten disponibilidad y pasos para apartar mi fecha?`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     mensajePersonalizado
   )}`;
@@ -86,40 +107,76 @@ export const HOTELS: Hotel[] = [
     },
     experiencias: [
       {
-        id: "ajusco-vigilia",
-        titulo: "Vigilia frente al Fuego",
-        enfoque: "Íntimo / Nocturno",
+        id: "ajusco-escapada-romantica",
+        titulo: "Escapada Romántica en la Montaña",
+        enfoque: "Hospedaje Vista Montaña · Nocturno",
         badgeTipo: "nocturno",
         descripcionEmotiva:
-          "Una noche para detener el ruido de la ciudad entre pinos y neblina. Disfruten de una estancia privada con chimenea encendida, cena maridaje a la luz de las velas y vino antes de firmar su pacto bajo las estrellas.",
+          "Detengan el ruido de la ciudad en una habitación con vista a la montaña, decoración especial, cena de 4 tiempos a la luz de las velas, jacuzzi o sauna privado y desayuno servido en su habitación.",
         incluyeTekstCompleto:
-          "1 o 2 noches de hospedaje en suite con chimenea, cena maridaje privada de 3 tiempos, vino, link de invitación personalizada al confirmar, firma de hoja personalizada en recepción y beneficio de regreso en feb 2028 (25% off + brindis).",
+          "Hospedaje para 2 en habitación con vista a la montaña ($13,000 MXN), decoración especial (flores y globos), cena romántica 4 tiempos a la luz de las velas, jacuzzi o sauna por 30 min, desayuno en habitación (fruta, chilaquiles con pollo y café), invitación digital y beneficio 2028.",
         incluyeLista: [
-          "1 o 2 noches de hospedaje en suite con chimenea",
-          "Cena maridaje privada de 3 tiempos a la luz de las velas",
-          "Brindis nocturno con vino",
-          "Link con invitación digital personalizada al confirmar su reserva",
-          "Firma de hoja personalizada en recepción (resguardada por el hotel para otorgar 25% off + brindis al regresar en feb 2028)",
-        ],
-        imagen: "/images/hoteles/ajusco-exp-1.webp",
-      },
-      {
-        id: "ajusco-manana",
-        titulo: "Mañana sin Reloj en el Bosque",
-        enfoque: "Diurno / Sensorial",
-        badgeTipo: "diurno",
-        descripcionEmotiva:
-          "Despierten sin alarmas rodeados de silencio natural. Un desayuno rústico servido en su terraza privada, cabalgata guiada entre el bosque y café de olla recién hecho para escribir con calma lo que prometen vivir juntos el próximo año.",
-        incluyeTekstCompleto:
-          "Hospedaje con late checkout dominical (4:00 PM), desayuno rústico en terraza privada, cabalgata guiada por el bosque, link de invitación personalizada al confirmar, firma de hoja personalizada en recepción y beneficio de regreso en feb 2028 (25% off + brindis).",
-        incluyeLista: [
-          "Hospedaje con late checkout dominical garantizado (4:00 PM)",
-          "Desayuno rústico servido en su terraza privada con café de olla",
-          "Cabalgata guiada entre senderos privados del bosque",
-          "Link con invitación digital personalizada al confirmar su reserva",
-          "Firma de hoja personalizada en recepción (resguardada por el hotel para otorgar 25% off + brindis al regresar en feb 2028)",
+          "Hospedaje en habitación con vista a la montaña + decoración especial (flores y globos)",
+          "Cena romántica a la luz de las velas con menú especial para parejas de 4 tiempos",
+          "Desayuno servido en la habitación: plato de frutas, chilaquiles con pollo y café",
+          "Acceso al jacuzzi o sauna por 30 minutos + invitación digital personalizada y firma para 25% off + brindis en feb 2028",
         ],
         imagen: "/images/hoteles/ajusco-exp-2.webp",
+        paqueteResumen: {
+          precioPrincipal: "$13,000 MXN",
+          precioDetalle: "Por pareja · Habitación con vista a la montaña",
+          duracionHorarios:
+            "Hospedaje + cena 4 tiempos + desayuno + jacuzzi/sauna (30 min)",
+          whatsappEtiqueta: "Adquirir Escapada Romántica por WhatsApp",
+        },
+      },
+      {
+        id: "ajusco-suite-master",
+        titulo: "Refugio Máster · Tiempo para Dos",
+        enfoque: "Habitación Máster + Masaje · Nocturno",
+        badgeTipo: "nocturno",
+        descripcionEmotiva:
+          "La experiencia más completa del Ajusco para sellar su pacto sin prisa: hospedaje en habitación Máster con chocolates y fresas, masaje en pareja en Origen, copa de vino, jacuzzi y cena romántica de 4 tiempos.",
+        incluyeTekstCompleto:
+          "Hospedaje en habitación Máster ($15,000 MXN), cena romántica de 4 tiempos, masaje en pareja en Origen, copa de vino, kit de chocolates y fresas en la habitación, jacuzzi 20 min, invitación digital personalizada y beneficio 2028.",
+        incluyeLista: [
+          "Hospedaje para pareja en habitación Máster con kit de chocolates y fresas",
+          "Cena romántica de 4 tiempos + copa de vino",
+          "Masaje en pareja en Origen + acceso a jacuzzi (20 minutos)",
+          "Link con invitación digital personalizada al confirmar + firma en recepción para 25% off y brindis en feb 2028",
+        ],
+        imagen: "/images/hoteles/ajusco-exp-1.webp",
+        paqueteResumen: {
+          precioPrincipal: "$15,000 MXN",
+          precioDetalle: "Por pareja · Habitación Máster Todo Incluido",
+          duracionHorarios:
+            "Hospedaje Máster + masaje en Origen + jacuzzi (20 min)",
+          whatsappEtiqueta: "Adquirir Refugio Máster por WhatsApp",
+        },
+      },
+      {
+        id: "ajusco-dia-pareja",
+        titulo: "Día de Pareja entre Bosque y Fuego",
+        enfoque: "Día de Pareja · Cabalgata y Fogata",
+        badgeTipo: "diurno",
+        descripcionEmotiva:
+          "Un día completo entre pinos y montaña para desconectarse del reloj: cabalgata por el bosque del Ajusco, cena romántica de 4 tiempos y cierre frente a la fogata antes de firmar su cita para 2028.",
+        incluyeTekstCompleto:
+          "Día de pareja en el Ajusco ($9,000 MXN): cabalgata guiada por el bosque, cena romántica de 4 tiempos y fogata nocturna, invitación digital personalizada y firma en recepción para 25% off + brindis en feb 2028.",
+        incluyeLista: [
+          "Cabalgata guiada en pareja por el bosque del Ajusco",
+          "Cena romántica de 4 tiempos",
+          "Fogata nocturna privada en la montaña",
+          "Link con invitación digital personalizada al confirmar + firma en recepción para 25% off y brindis en feb 2028",
+        ],
+        imagen: "/images/hoteles/ajusco-main.webp",
+        paqueteResumen: {
+          precioPrincipal: "$9,000 MXN",
+          precioDetalle: "Por pareja · Experiencia de día en la montaña",
+          duracionHorarios:
+            "Cabalgata + cena romántica 4 tiempos + fogata",
+          whatsappEtiqueta: "Adquirir Día de Pareja por WhatsApp",
+        },
       },
     ],
   },
@@ -318,40 +375,81 @@ export const HOTELS: Hotel[] = [
     },
     experiencias: [
       {
-        id: "quinta-velada",
-        titulo: "Velada en los Jardines del Tiempo",
-        enfoque: "Experiencia Nocturna (Sáb 13 o Dom 14)",
+        id: "quinta-cena-pareja",
+        titulo: "Velada Privada Bajo las Velas",
+        enfoque: "Cena Romántica · Solo Pareja",
         badgeTipo: "nocturno",
         descripcionEmotiva:
-          "Una noche irrepetible entre árboles centenarios, arquitectura histórica y luz tenue de velas en el sur de la ciudad. Menú degustación de 4 tiempos con maridaje y el compromiso escrito de volver a encontrarse aquí en 2028.",
+          "Una noche solo para dos en el jardín iluminado, pensada para detener el ruido de la ciudad entre velas, flores y menú de 4 tiempos — lista para sellar su pacto de regreso en 2028.",
         incluyeTekstCompleto:
-          "Mesa privada en jardines iluminados, menú degustación de 4 tiempos con maridaje, copa de bienvenida, link de invitación personalizada al confirmar, firma de hoja personalizada en recepción y beneficio de regreso en feb 2028 (25% off + brindis).",
+          "Mesa privada para 2 personas por 3 hrs ($3,500 MXN · apartado $400 MXN), menú 4 tiempos, 1 botella de vino + aguas frescas, montaje y decoración completa, música ambiental, mesero privado, 1 foto impresa, link de invitación personalizada y beneficio 2028.",
         incluyeLista: [
-          "Mesa privada entre jardines históricos iluminados por velas",
-          "Menú degustación de autor de 4 tiempos con maridaje",
-          "Copa de bienvenida al cruzar el pórtico de la Quinta",
-          "Link con invitación digital personalizada al confirmar su reserva",
-          "Firma de hoja personalizada en recepción (resguardada por el hotel para otorgar 25% off + brindis al regresar en feb 2028)",
+          "Mesa privada para 2 personas en jardín iluminado con velas, pétalos, flores y luces cálidas",
+          "Menú de 4 tiempos acompañado de 1 botella de vino + aguas de horchata y jamaica",
+          "Montaje completo (manteles, vajilla y copas), bocina con música romántica, mesero privado, limpieza y 1 foto impresa de recuerdo",
+          "Link con invitación digital personalizada al confirmar + firma en recepción para 25% off y brindis en feb 2028",
         ],
         imagen: "/images/hoteles/quinta-exp-1.webp",
+        paqueteResumen: {
+          precioPrincipal: "$3,500 MXN",
+          precioDetalle: "Por pareja (2 personas) · Todo incluido",
+          apartado: "$400 MXN para reservar fecha",
+          duracionHorarios: "3 hrs · 7:00–10:00 PM / 8:00–11:00 PM",
+          extrasOpcional:
+            "Fotos +$500 · Arreglo floral +$400 · Hora extra $600",
+          whatsappEtiqueta: "Adquirir Cena Romántica por WhatsApp",
+        },
       },
       {
-        id: "quinta-banquete",
-        titulo: "Banquete Dominical de los Pactos",
-        enfoque: "Experiencia de Día (Domingo 14 de Feb)",
+        id: "quinta-picnic",
+        titulo: "Picnic del Tiempo al Aire Libre",
+        enfoque: "Picnic Todo Incluido · Diurno",
         badgeTipo: "diurno",
         descripcionEmotiva:
-          "Celebren el domingo 14 de febrero a plena luz del día en nuestros jardines históricos. Comida maridaje de autor, recorrido histórico por la Quinta Soledad y brindis de cierre para dejar firmada su cita del 2028.",
+          "Una tarde en el jardín, sin estrés: nosotros montamos cada detalle al aire libre para que solo lleguen a disfrutar en pareja, en familia o celebrando un cumpleaños.",
         incluyeTekstCompleto:
-          "Comida maridaje dominical en jardín, recorrido histórico por la Quinta Soledad, brindis de honor, link de invitación personalizada al confirmar, firma de hoja personalizada en recepción y beneficio de regreso en feb 2028 (25% off + brindis).",
+          "Jardín privado por 3 hrs todo incluido (Pareja 2p $2,600 · Familiar 5p $3,500 · Cumpleaños 12p $6,000 · apartado $300 MXN), alimentos, aguas frescas + vino en opción pareja, montaje completo, meseros, bocina, invitación personalizada y beneficio 2028.",
         incluyeLista: [
-          "Comida maridaje dominical de autor en los jardines de la Quinta",
-          "Recorrido histórico por la Quinta Soledad",
-          "Brindis de honor de cierre",
-          "Link con invitación digital personalizada al confirmar su reserva",
-          "Firma de hoja personalizada en recepción (resguardada por el hotel para otorgar 25% off + brindis al regresar en feb 2028)",
+          "3 formatos todo incluido: Pareja (2 personas) $2,600 · Familiar (5 personas, $700 c/u) $3,500 · Cumpleaños (12 personas, $500 c/u) $6,000",
+          "3 horas de jardín privado (12:00 a 7:00 PM, sujeto a disponibilidad) con mesa de picnic, mantel, cojines, canasta, flores, velas y luces cálidas",
+          "Pizza o club sandwich + tabla de quesos, fruta y postre + aguas de horchata y jamaica (+ 1 botella de vino en opción pareja)",
+          "Bocina con playlist a elegir, meseros, limpieza, invitación digital personalizada + firma para 25% off y brindis en feb 2028",
+        ],
+        imagen: "/images/hoteles/quinta-main.png",
+        paqueteResumen: {
+          precioPrincipal: "Desde $2,600 MXN",
+          precioDetalle:
+            "Pareja $2,600 (2p) · Familiar $3,500 (5p) · Cumpleaños $6,000 (12p)",
+          apartado: "$300 MXN para reservar fecha",
+          duracionHorarios: "3 hrs · 12:00 a 7:00 PM (según disponibilidad)",
+          extrasOpcional:
+            "Hora extra $500 · Fotos +$500 · Pastel +$350 · Arreglo floral +$400",
+          whatsappEtiqueta: "Adquirir Picnic por WhatsApp",
+        },
+      },
+      {
+        id: "quinta-boda-petit",
+        titulo: "Boda Petit · Pacto para Siempre",
+        enfoque: "Boda Petit · 50 Personas",
+        badgeTipo: "diurno",
+        descripcionEmotiva:
+          "La celebración íntima definitiva de 'El Tiempo Que Nos Debemos': 50 invitados, menú de 4 tiempos, DJ, sesión de fotos y cada detalle resuelto para celebrar su compromiso hoy y volver cada año.",
+        incluyeTekstCompleto:
+          "Boda Petit Todo Incluido para 50 personas ($50,000 MXN total / $1,000 p/p · apartado $15,000 MXN, resto 1 semana antes), 4 hrs de evento, menú 4 tiempos con pastel y mesa de dulces, brindis, decoración completa, DJ y fotos.",
+        incluyeLista: [
+          "Renta del espacio y producción por 4 horas: montaje completo, limpieza, servicio de meseros, mesa de novios, manteles, centros y arco de globos o flores",
+          "Menú 4 tiempos: 1) Ensalada, bruschetta o coctel de fruta · 2) Crema de champiñón o sopa de tortilla · 3) Pollo o lomo con guarnición · 4) Pastel (50p) + mesa de dulces",
+          "Bienvenida con aguas de horchata y jamaica + brindis incluido para los 50 invitados",
+          "DJ por 4 horas + sesión de fotos del evento + invitación digital personalizada y beneficio de aniversario en feb 2028",
         ],
         imagen: "/images/hoteles/quinta-exp-2.png",
+        paqueteResumen: {
+          precioPrincipal: "$50,000 MXN",
+          precioDetalle: "Paquete 50 personas todo incluido ($1,000 MXN c/u)",
+          apartado: "$15,000 MXN (resto 1 semana antes)",
+          duracionHorarios: "4 hrs de evento · Producción Todo Incluido",
+          whatsappEtiqueta: "Apartar Boda Petit por WhatsApp",
+        },
       },
     ],
   },

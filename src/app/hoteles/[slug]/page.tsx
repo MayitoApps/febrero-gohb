@@ -28,9 +28,11 @@ export async function generateMetadata({
     };
   }
 
-  const experienciasNombres = hotel.experiencias
-    .map((exp) => `"${exp.titulo}"`)
-    .join(" y ");
+  const titulos = hotel.experiencias.map((exp) => `"${exp.titulo}"`);
+  const experienciasNombres =
+    titulos.length <= 1
+      ? (titulos[0] ?? "")
+      : `${titulos.slice(0, -1).join(", ")} y ${titulos[titulos.length - 1]}`;
   const title = `${hotel.nombre} (${hotel.ubicacion}) · El Tiempo Que Nos Debemos 2027`;
   const description = `Quedan ${hotel.foliosDisponibles} de ${hotel.foliosTotales} folios en ${hotel.nombre}: ${experienciasNombres}. Incluye link de invitación personalizada al confirmar, firma de hoja personalizada en recepción y beneficio de 25% off + brindis al regresar en febrero 2028.`;
 

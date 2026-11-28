@@ -6,11 +6,16 @@ export interface PassData {
   remitente: string;
   destinatario: string;
   hotelSlug: string;
-  experienciaIndex: 0 | 1;
+  experienciaIndex: number;
   fechaLlegada: string;
   fechasSeleccionadas?: string[];
   dedicatoria: string;
   destinoSecreto: boolean;
+}
+
+function normalizeExperienceIndex(raw: unknown): number {
+  const num = typeof raw === "number" ? raw : Number(raw);
+  return Number.isInteger(num) && num >= 0 && num < 10 ? num : 0;
 }
 
 function bytesToBase64Url(bytes: Uint8Array): string {
@@ -51,7 +56,7 @@ export function encodePassToken(data: PassData): string {
     remitente: data.remitente.trim(),
     destinatario: data.destinatario.trim(),
     hotelSlug: data.hotelSlug.trim(),
-    experienciaIndex: data.experienciaIndex === 1 ? 1 : 0,
+    experienciaIndex: normalizeExperienceIndex(data.experienciaIndex),
     fechaLlegada: data.fechaLlegada.trim(),
     dedicatoria: data.dedicatoria.trim(),
     destinoSecreto: Boolean(data.destinoSecreto),
@@ -101,7 +106,7 @@ export function decodePassToken(token: string): PassData | null {
       return null;
     }
 
-    const expIdx: 0 | 1 = candidate.experienciaIndex === 1 ? 1 : 0;
+    const expIdx = normalizeExperienceIndex(candidate.experienciaIndex);
     const rawDates = Array.isArray(candidate.fechasSeleccionadas)
       ? candidate.fechasSeleccionadas.filter(
           (item): item is string => typeof item === "string"

@@ -129,7 +129,7 @@ export default function PassGeneratorClient() {
   const [remitente, setRemitente] = useState("Santiago");
   const [destinatario, setDestinatario] = useState("Valeria");
   const [hotelSlug, setHotelSlug] = useState(HOTELS[0].slug);
-  const [experienciaIndex, setExperienciaIndex] = useState<0 | 1>(0);
+  const [experienciaIndex, setExperienciaIndex] = useState<number>(0);
   const [selectedDates, setSelectedDates] = useState<string[]>(INITIAL_DATES);
   const [arrivalTime, setArrivalTime] = useState<string>(INITIAL_TIME);
   const [customDateInput, setCustomDateInput] = useState("2027-02-19");
@@ -905,7 +905,7 @@ export default function PassGeneratorClient() {
                       <button
                         key={exp.id}
                         type="button"
-                        onClick={() => setExperienciaIndex(idx === 1 ? 1 : 0)}
+                        onClick={() => setExperienciaIndex(idx)}
                         className={`flex items-start justify-between gap-3 border p-4 text-left transition-all ${
                           isSelected
                             ? "border-bronce-antiguo bg-verde-organico/45 text-papel-algodon"

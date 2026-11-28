@@ -50,12 +50,27 @@ function sanitizeRequiredText(value: unknown, maxLength: number): string | null 
   return trimmed.slice(0, maxLength);
 }
 
+function resolveValidExperienceIndex(
+  hotelSlug: string,
+  rawIndex: unknown
+): number {
+  const parsed = Number(rawIndex);
+  if (!Number.isInteger(parsed) || parsed < 0) {
+    return 0;
+  }
+  const hotel = getHotelBySlug(hotelSlug);
+  if (!hotel) {
+    return parsed < 10 ? parsed : 0;
+  }
+  return parsed < hotel.experiencias.length ? parsed : 0;
+}
+
 export interface ValidatedCreatePassInput {
   folio: string;
   remitente: string;
   destinatario: string;
   hotelSlug: string;
-  experienciaIndex: 0 | 1;
+  experienciaIndex: number;
   fechaLlegada: string;
   fechasSeleccionadas: string[];
   dedicatoria: string;
@@ -104,9 +119,10 @@ export function validateCreatePassInput(
     return { ok: false, error: "El hotel seleccionado no es válido." };
   }
 
-  const rawExp = Number(body.experienciaIndex);
-  const experienciaIndex: 0 | 1 =
-    rawExp === 1 && hotel.experiencias.length > 1 ? 1 : 0;
+  const experienciaIndex = resolveValidExperienceIndex(
+    hotel.slug,
+    body.experienciaIndex
+  );
 
   const rawDates = Array.isArray(body.fechasSeleccionadas)
     ? body.fechasSeleccionadas.filter(
@@ -197,13 +213,15 @@ export function validatePatchPassInput(
     }
     patch.hotelSlug = hotel.slug;
     if ("experienciaIndex" in body) {
-      patch.experienciaIndex =
-        Number(body.experienciaIndex) === 1 && hotel.experiencias.length > 1
-          ? 1
-          : 0;
+      patch.experienciaIndex = resolveValidExperienceIndex(
+        hotel.slug,
+        body.experienciaIndex
+      );
     }
   } else if ("experienciaIndex" in body) {
-    patch.experienciaIndex = Number(body.experienciaIndex) === 1 ? 1 : 0;
+    const parsed = Number(body.experienciaIndex);
+    patch.experienciaIndex =
+      Number.isInteger(parsed) && parsed >= 0 && parsed < 10 ? parsed : 0;
   }
 
   if ("fechaLlegada" in body) {
@@ -303,7 +321,10 @@ export function serializePassRecord(record: PassRecord): PassRecordDto {
     remitente: record.remitente,
     destinatario: record.destinatario,
     hotelSlug: record.hotelSlug,
-    experienciaIndex: record.experienciaIndex === 1 ? 1 : 0,
+    experienciaIndex: resolveValidExperienceIndex(
+      record.hotelSlug,
+      record.experienciaIndex
+    ),
     fechaLlegada: record.fechaLlegada,
     fechasSeleccionadas: Array.isArray(record.fechasSeleccionadas)
       ? normalizeSelectedIsoDates(record.fechasSeleccionadas)
@@ -334,7 +355,10 @@ export function recordToPassData(record: PassRecord): PassData {
     remitente: record.remitente,
     destinatario: record.destinatario,
     hotelSlug: record.hotelSlug,
-    experienciaIndex: record.experienciaIndex === 1 ? 1 : 0,
+    experienciaIndex: resolveValidExperienceIndex(
+      record.hotelSlug,
+      record.experienciaIndex
+    ),
     fechaLlegada: record.fechaLlegada,
     ...(fechas.length > 0 ? { fechasSeleccionadas: fechas } : {}),
     dedicatoria: record.dedicatoria,
@@ -498,12 +522,11 @@ export async function updatePassBySlug(
 
   // Asegurar que experienciaIndex sea válido si cambia de hotel (p. ej. Frontera 49 solo tiene índice 0)
   const targetHotelSlug = patch.hotelSlug ?? existing.hotelSlug;
-  const targetHotel = getHotelBySlug(targetHotelSlug);
   const nextExpIndex = patch.experienciaIndex ?? existing.experienciaIndex;
-  const safeExpIndex: 0 | 1 =
-    targetHotel && nextExpIndex === 1 && targetHotel.experiencias.length > 1
-      ? 1
-      : 0;
+  const safeExpIndex = resolveValidExperienceIndex(
+    targetHotelSlug,
+    nextExpIndex
+  );
 
   const [updated] = await db
     .update(passes)

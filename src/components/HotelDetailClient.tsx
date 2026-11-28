@@ -8,11 +8,13 @@ import {
   ArrowRight,
   CalendarCheck,
   Check,
+  Clock,
   MapPin,
   Moon,
   Sun,
   ScrollText,
   Sparkles,
+  Tag,
   MessageCircle,
 } from "lucide-react";
 import {
@@ -118,7 +120,9 @@ export default function HotelDetailClient({
                 <p className="font-mono text-[11px] uppercase tracking-widest text-bronce-antiguo">
                   {hotel.experiencias.length === 1
                     ? "PROCESO INCLUIDO EN ESTA EXPERIENCIA"
-                    : "PROCESO INCLUIDO EN AMBAS EXPERIENCIAS"}
+                    : hotel.experiencias.length === 2
+                      ? "PROCESO INCLUIDO EN AMBAS EXPERIENCIAS"
+                      : `PROCESO INCLUIDO EN LOS ${hotel.experiencias.length} PAQUETES`}
                 </p>
                 <p className="mt-0.5 font-sans text-sm text-papel-algodon">
                   Al confirmar su reserva reciben un{" "}
@@ -160,7 +164,9 @@ export default function HotelDetailClient({
               <h2 className="mt-2 font-serif text-3xl font-normal text-tinta-archivo sm:text-5xl">
                 {hotel.experiencias.length === 1
                   ? "Una experiencia diseñada para detener el tiempo en "
-                  : "Dos maneras de detener el tiempo en "}
+                  : hotel.experiencias.length === 2
+                    ? "Dos maneras de detener el tiempo en "
+                    : `${hotel.experiencias.length} paquetes para celebrar en `}
                 <span className="italic">{hotel.nombre}</span>
               </h2>
             </div>
@@ -171,16 +177,20 @@ export default function HotelDetailClient({
 
           {/* Bloques amplios y detallados */}
           <div
-            className={`grid grid-cols-1 gap-10 ${
+            className={`grid grid-cols-1 ${
               hotel.experiencias.length === 1
-                ? "mx-auto max-w-3xl"
-                : "lg:grid-cols-2"
+                ? "mx-auto max-w-3xl gap-10"
+                : hotel.experiencias.length === 2
+                  ? "gap-10 lg:grid-cols-2"
+                  : "gap-7 lg:grid-cols-3"
             }`}
           >
             {hotel.experiencias.map((experiencia, index) => {
+              const summary = experiencia.paqueteResumen;
               const whatsappUrl = buildExperienceWhatsAppUrl(
                 hotel.nombre,
-                experiencia.titulo
+                experiencia.titulo,
+                summary
               );
 
               return (
@@ -199,12 +209,16 @@ export default function HotelDetailClient({
                         src={experiencia.imagen}
                         alt={`${experiencia.titulo} en ${hotel.nombre}`}
                         fill
-                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        sizes={
+                          hotel.experiencias.length >= 3
+                            ? "(max-width: 1024px) 100vw, 33vw"
+                            : "(max-width: 1024px) 100vw, 50vw"
+                        }
                         className="object-cover transition-transform duration-700 hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-tinta-archivo/85 via-tinta-archivo/20 to-transparent" />
 
-                      {/* Etiqueta de enfoque (NOCTURNO / ÍNTIMO o DIURNO / SENSORIAL) */}
+                      {/* Etiqueta de enfoque */}
                       <div className="absolute left-5 top-5 inline-flex items-center gap-2 border border-bronce-antiguo/70 bg-tinta-archivo/90 px-3.5 py-1.5 text-papel-algodon">
                         {experiencia.badgeTipo === "nocturno" ? (
                           <Moon className="h-3.5 w-3.5 text-bronce-antiguo" />
@@ -228,21 +242,69 @@ export default function HotelDetailClient({
                     </div>
 
                     {/* Contenido editorial de la tarjeta */}
-                    <div className="p-7 sm:p-10">
+                    <div className={summary ? "p-6 sm:p-7" : "p-7 sm:p-10"}>
                       {/* Título de la experiencia en Cormorant Garamond */}
-                      <h3 className="font-serif text-3xl font-medium leading-tight text-tinta-archivo sm:text-4xl">
+                      <h3
+                        className={`font-serif font-medium leading-tight text-tinta-archivo ${
+                          summary
+                            ? "text-2xl sm:text-3xl"
+                            : "text-3xl sm:text-4xl"
+                        }`}
+                      >
                         {experiencia.titulo}
                       </h3>
 
                       {/* Descripción emotiva completa */}
-                      <p className="mt-4 font-sans text-base leading-relaxed text-tinta-archivo/85">
+                      <p className="mt-3.5 font-sans text-sm leading-relaxed text-tinta-archivo/85 sm:text-base">
                         {experiencia.descripcionEmotiva}
                       </p>
 
+                      {/* Resumen rápido de precio, apartado y horario */}
+                      {summary && (
+                        <div className="mt-5 border border-bronce-antiguo/55 bg-tinta-archivo p-4 text-papel-algodon">
+                          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-bronce-antiguo/30 pb-3">
+                            <div>
+                              <span className="font-mono text-[10px] uppercase tracking-widest text-bronce-antiguo">
+                                INVERSIÓN DEL PAQUETE
+                              </span>
+                              <p className="mt-0.5 font-serif text-2xl font-medium text-papel-algodon sm:text-3xl">
+                                {summary.precioPrincipal}
+                              </p>
+                            </div>
+                            {summary.apartado && (
+                              <span className="border border-bronce-antiguo/50 bg-verde-organico/55 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-papel-algodon">
+                                Apartado: {summary.apartado}
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="mt-3 space-y-2 font-sans text-xs text-papel-algodon/90">
+                            <p className="flex items-start gap-2">
+                              <Tag className="mt-0.5 h-3.5 w-3.5 shrink-0 text-bronce-antiguo" />
+                              <span>{summary.precioDetalle}</span>
+                            </p>
+                            <p className="flex items-start gap-2">
+                              <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-bronce-antiguo" />
+                              <span>{summary.duracionHorarios}</span>
+                            </p>
+                            {summary.extrasOpcional && (
+                              <p className="border-t border-bronce-antiguo/20 pt-2 text-[11px] text-papel-algodon/75">
+                                <strong className="font-semibold text-bronce-antiguo">
+                                  Extras:
+                                </strong>{" "}
+                                {summary.extrasOpcional}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      )}
+
                       {/* Lista elegante con íconos minimalistas de todo lo que incluye */}
-                      <div className="mt-8 border-t border-tinta-archivo/15 pt-6">
+                      <div className="mt-6 border-t border-tinta-archivo/15 pt-5">
                         <p className="font-mono text-xs uppercase tracking-widest text-verde-organico">
-                          QUÉ INCLUYE ESTA EXPERIENCIA:
+                          {summary
+                            ? "QUÉ INCLUYE ESTE PAQUETE:"
+                            : "QUÉ INCLUYE ESTA EXPERIENCIA:"}
                         </p>
 
                         <ul className="mt-4 space-y-3">
@@ -259,15 +321,21 @@ export default function HotelDetailClient({
                           ))}
                         </ul>
 
-                        <p className="mt-4 border-l-2 border-bronce-antiguo pl-3 font-sans text-xs italic text-tinta-archivo/70">
-                          Resumen: {experiencia.incluyeTekstCompleto}
-                        </p>
+                        {!summary && (
+                          <p className="mt-4 border-l-2 border-bronce-antiguo pl-3 font-sans text-xs italic text-tinta-archivo/70">
+                            Resumen: {experiencia.incluyeTekstCompleto}
+                          </p>
+                        )}
                       </div>
                     </div>
                   </div>
 
                   {/* Pie de tarjeta: Beneficio + Botón Principal de Conversión WhatsApp */}
-                  <div className="border-t border-bronce-antiguo/60 bg-tinta-archivo/[0.03] p-7 sm:px-10 sm:py-8">
+                  <div
+                    className={`border-t border-bronce-antiguo/60 bg-tinta-archivo/[0.03] ${
+                      summary ? "p-6 sm:p-7" : "p-7 sm:px-10 sm:py-8"
+                    }`}
+                  >
                     <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
                       <span className="font-mono text-[11px] uppercase tracking-widest text-tinta-archivo/70">
                         LINK DE INVITACIÓN ENTREGADO AL CONFIRMAR
@@ -283,10 +351,13 @@ export default function HotelDetailClient({
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-5 flex w-full items-center justify-center gap-3 border border-verde-organico bg-verde-organico px-6 py-4 text-center font-sans text-xs font-semibold uppercase tracking-[0.16em] text-papel-algodon transition-all duration-300 hover:border-bronce-antiguo hover:bg-bronce-antiguo hover:text-tinta-archivo sm:text-sm"
+                      className="mt-5 flex w-full items-center justify-center gap-3 border border-verde-organico bg-verde-organico px-5 py-4 text-center font-sans text-xs font-semibold uppercase tracking-[0.14em] text-papel-algodon transition-all duration-300 hover:border-bronce-antiguo hover:bg-bronce-antiguo hover:text-tinta-archivo sm:text-sm"
                     >
                       <MessageCircle className="h-4 w-4 shrink-0" />
-                      <span>Apartar esta experiencia por WhatsApp</span>
+                      <span>
+                        {summary?.whatsappEtiqueta ??
+                          "Apartar esta experiencia por WhatsApp"}
+                      </span>
                     </a>
                   </div>
                 </motion.article>

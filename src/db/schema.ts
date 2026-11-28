@@ -68,7 +68,7 @@ export interface PassRecordDto {
   remitente: string;
   destinatario: string;
   hotelSlug: string;
-  experienciaIndex: 0 | 1;
+  experienciaIndex: number;
   fechaLlegada: string;
   fechasSeleccionadas: string[];
   dedicatoria: string;

@@ -187,10 +187,11 @@ export default function HotelSelector() {
                             <span className="truncate font-serif text-sm italic text-papel-algodon">
                               0{idx + 1}. {exp.titulo}
                             </span>
-                            <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-bronce-antiguo/85">
-                              {exp.badgeTipo === "nocturno"
-                                ? "Nocturno"
-                                : "Diurno"}
+                            <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-bronce-antiguo">
+                              {exp.paqueteResumen?.precioPrincipal ??
+                                (exp.badgeTipo === "nocturno"
+                                  ? "Nocturno"
+                                  : "Diurno")}
                             </span>
                           </li>
                         ))}

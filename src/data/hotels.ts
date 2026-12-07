@@ -205,40 +205,100 @@ export const HOTELS: Hotel[] = [
     },
     experiencias: [
       {
-        id: "valle-horizonte",
-        titulo: "Horizonte Detenido",
-        enfoque: "Íntimo / Nocturno",
+        id: "valle-master-cena",
+        titulo: "Velada Máster a la Luz de las Velas",
+        enfoque: "Habitación Máster · Cena 4 Tiempos",
         badgeTipo: "nocturno",
         descripcionEmotiva:
-          "Cuando el sol cae sobre el lago, el tiempo parece suspenderse. Recorran el lago en kayak al atardecer con vino espumoso y regresen a una cena íntima donde dejarán por escrito su promesa de volver a este mismo horizonte en 2028.",
+          "Una noche en Habitación Máster entre velas y pétalos de rosa para suspender la prisa. Disfruten de una cena romántica de 4 tiempos con maridaje de autor y dejen firmada su cita para volver en 2028.",
         incluyeTekstCompleto:
-          "Hospedaje boutique, travesía en kayak al atardecer con tabla de quesos y vino espumoso, cena íntima, link de invitación personalizada al confirmar, firma de hoja personalizada en recepción y beneficio de regreso en feb 2028 (25% off + brindis).",
+          "Hospedaje en Habitación Máster ($8,000 MXN), montaje decorativo con velas y pétalos de rosa, cena romántica de 4 tiempos con maridaje (menú estandarizado del chef), invitación digital personalizada y beneficio 2028 (25% off + brindis).",
         incluyeLista: [
-          "Hospedaje en suite boutique con vista o terraza",
-          "Travesía en kayak al atardecer con tabla de quesos y vino espumoso",
-          "Cena íntima de autor al regresar a tierra",
-          "Link con invitación digital personalizada al confirmar su reserva",
-          "Firma de hoja personalizada en recepción (resguardada por el hotel para otorgar 25% off + brindis al regresar en feb 2028)",
+          "Hospedaje para pareja en Habitación Máster",
+          "Montaje decorativo en habitación con velas y pétalos de rosa",
+          "Cena romántica de 4 tiempos con maridaje (menú estandarizado del chef)",
+          "Link con invitación digital personalizada al confirmar + firma en recepción para 25% off y brindis en feb 2028",
         ],
         imagen: "/images/hoteles/valle-exp-1.webp",
+        paqueteResumen: {
+          precioPrincipal: "$8,000 MXN",
+          precioDetalle: "Por pareja · Habitación Máster todo incluido",
+          duracionHorarios:
+            "Habitación Máster + montaje en suite + cena maridaje 4 tiempos",
+          whatsappEtiqueta: "Adquirir Velada Máster por WhatsApp",
+        },
       },
       {
-        id: "valle-refugio",
-        titulo: "Refugio entre Pinos",
-        enfoque: "Diurno / Sensorial",
+        id: "valle-premium-fogatero",
+        titulo: "Noche en Fogatero · Suite Premium",
+        enfoque: "Habitación Premium · Fogatero y Vino",
+        badgeTipo: "nocturno",
+        descripcionEmotiva:
+          "Habitación Premium vestida con velas y pétalos de rosa, acompañada de una velada íntima junto al fuego con tabla de charcutería y botella de vino para compartir sin reloj.",
+        incluyeTekstCompleto:
+          "Hospedaje en Habitación Premium ($6,500 MXN), montaje romántico con velas y pétalos de rosa, tabla de charcutería y botella de vino para 2 personas montada en fogatero con 2 cargas de leña, invitación digital personalizada y beneficio 2028 (25% off + brindis).",
+        incluyeLista: [
+          "Hospedaje para pareja en Habitación Premium",
+          "Montaje romántico en habitación con velas y pétalos de rosa",
+          "Tabla de charcutería y botella de vino para 2 personas montada en fogatero con 2 cargas de leña",
+          "Link con invitación digital personalizada al confirmar + firma en recepción para 25% off y brindis en feb 2028",
+        ],
+        imagen: "/images/hoteles/valle-premium.webp",
+        paqueteResumen: {
+          precioPrincipal: "$6,500 MXN",
+          precioDetalle: "Por pareja · Habitación Premium todo incluido",
+          duracionHorarios:
+            "Habitación Premium + montaje romántico + fogatero con 2 cargas de leña",
+          whatsappEtiqueta: "Adquirir Suite Premium por WhatsApp",
+        },
+      },
+      {
+        id: "valle-master-kayak-fogata",
+        titulo: "Horizonte en Kayak y Fogatada Orgánica",
+        enfoque: "Habitación Máster · Kayak y Fogatada",
         badgeTipo: "diurno",
         descripcionEmotiva:
-          "Un montaje editorial escondido entre los árboles, lejos de cualquier multitud. Una canasta gourmet, coctelería botánica y una mañana lenta para conversar sin pantallas sobre todo lo que construirán en los próximos 365 días.",
+          "El equilibrio entre agua y bosque en Valle de Bravo: remen juntos en kayak para dos, compartan una fogatada Orgánica bajo las estrellas y descansen en Habitación Máster.",
         incluyeTekstCompleto:
-          "Hospedaje boutique, picnic privado en el bosque con canasta gourmet y mixología, desayuno tardío en habitación, link de invitación personalizada al confirmar, firma de hoja personalizada en recepción y beneficio de regreso en feb 2028 (25% off + brindis).",
+          "Hospedaje en Habitación Máster ($8,000 MXN), kayak en pareja, fogatada Orgánica nocturna, invitación digital personalizada al confirmar y beneficio 2028 (25% off + brindis).",
         incluyeLista: [
-          "Hospedaje en suite boutique rodeada de bosque",
-          "Picnic editorial privado entre los pinos con canasta gourmet y mixología botánica",
-          "Desayuno tardío servido en la intimidad de su habitación",
-          "Link con invitación digital personalizada al confirmar su reserva",
-          "Firma de hoja personalizada en recepción (resguardada por el hotel para otorgar 25% off + brindis al regresar en feb 2028)",
+          "Hospedaje para pareja en Habitación Máster",
+          "Experiencia en kayak en pareja en Valle de Bravo",
+          "Fogatada Orgánica al caer la tarde",
+          "Link con invitación digital personalizada al confirmar + firma en recepción para 25% off y brindis en feb 2028",
         ],
-        imagen: "/images/hoteles/valle-exp-2.jpg",
+        imagen: "/images/hoteles/valle-fogata.webp",
+        paqueteResumen: {
+          precioPrincipal: "$8,000 MXN",
+          precioDetalle: "Por pareja · Habitación Máster",
+          duracionHorarios:
+            "Habitación Máster + kayak en pareja + fogatada Orgánica",
+          whatsappEtiqueta: "Adquirir Kayak y Fogatada por WhatsApp",
+        },
+      },
+      {
+        id: "valle-master-sentidos",
+        titulo: "Cena de los Sentidos · Pacto Privado",
+        enfoque: "Habitación Máster · Cena en Suite",
+        badgeTipo: "nocturno",
+        descripcionEmotiva:
+          "Intimidad absoluta sin salir de su suite: Habitación Máster especialmente decorada y una cena de los sentidos en pareja servida dentro de la habitación para apartar su cita de 2028.",
+        incluyeTekstCompleto:
+          "Hospedaje en Habitación Máster ($9,000 MXN), decoración en habitación, cena de los sentidos en pareja dentro de la habitación, invitación digital personalizada al confirmar y beneficio 2028 (25% off + brindis).",
+        incluyeLista: [
+          "Hospedaje para pareja en Habitación Máster",
+          "Decoración especial romántica en habitación",
+          "Cena de los Sentidos en pareja servida dentro de la habitación",
+          "Link con invitación digital personalizada al confirmar + firma en recepción para 25% off y brindis en feb 2028",
+        ],
+        imagen: "/images/hoteles/valle-master.webp",
+        paqueteResumen: {
+          precioPrincipal: "$9,000 MXN",
+          precioDetalle: "Por pareja · Habitación Máster experiencia sensorial",
+          duracionHorarios:
+            "Habitación Máster + decoración especial + cena de los sentidos en suite",
+          whatsappEtiqueta: "Adquirir Cena de los Sentidos por WhatsApp",
+        },
       },
     ],
   },

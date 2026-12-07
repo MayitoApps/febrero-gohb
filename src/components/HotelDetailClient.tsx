@@ -180,9 +180,11 @@ export default function HotelDetailClient({
             className={`grid grid-cols-1 ${
               hotel.experiencias.length === 1
                 ? "mx-auto max-w-3xl gap-10"
-                : hotel.experiencias.length === 2
-                  ? "gap-10 lg:grid-cols-2"
-                  : "gap-7 lg:grid-cols-3"
+                : hotel.experiencias.length === 3
+                  ? "gap-7 lg:grid-cols-3"
+                  : hotel.experiencias.length >= 4
+                    ? "gap-8 lg:grid-cols-2"
+                    : "gap-10 lg:grid-cols-2"
             }`}
           >
             {hotel.experiencias.map((experiencia, index) => {
@@ -210,7 +212,7 @@ export default function HotelDetailClient({
                         alt={`${experiencia.titulo} en ${hotel.nombre}`}
                         fill
                         sizes={
-                          hotel.experiencias.length >= 3
+                          hotel.experiencias.length === 3
                             ? "(max-width: 1024px) 100vw, 33vw"
                             : "(max-width: 1024px) 100vw, 50vw"
                         }

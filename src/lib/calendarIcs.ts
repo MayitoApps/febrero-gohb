@@ -46,10 +46,27 @@ function extractCheckInHourMinute(fechaLlegada: string): {
   hour: number;
   minute: number;
 } {
-  const timeMatch = fechaLlegada.toLowerCase().match(/\b(\d{1,2}):(\d{2})\b/);
-  const hour = timeMatch ? Math.min(23, Number(timeMatch[1])) : 15;
-  const minute = timeMatch ? Math.min(59, Number(timeMatch[2])) : 0;
-  return { hour, minute };
+  const timeMatch = fechaLlegada
+    .toLowerCase()
+    .match(/\b(\d{1,2}):(\d{2})(?:\s*(a\.?\s*m\.?|p\.?\s*m\.?))?/);
+  if (!timeMatch) {
+    return { hour: 15, minute: 0 };
+  }
+
+  let hour = Number(timeMatch[1]);
+  const minute = Math.min(59, Math.max(0, Number(timeMatch[2])));
+  const meridiem = (timeMatch[3] ?? "").replace(/[.\s]/g, "");
+
+  if (meridiem === "pm" && hour >= 1 && hour <= 11) {
+    hour += 12;
+  } else if (meridiem === "am" && hour === 12) {
+    hour = 0;
+  }
+
+  return {
+    hour: Math.min(23, Math.max(0, hour)),
+    minute,
+  };
 }
 
 export interface CalendarSpan {

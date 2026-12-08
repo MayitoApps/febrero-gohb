@@ -10,11 +10,11 @@ Escapar de la prisa del **12 al 14 de febrero de 2027** en cualquiera de las 5 p
 3. **Al regresar en febrero de 2028:** El hotel resguarda las hojas firmadas y, si regresan en febrero de 2028, reciben un **25% de tarifa preferencial y brindis de bienvenida**.
 
 ## Propiedades y Experiencias Incluidas
-1. **Ajusco** (`/hoteles/ajusco`) — *Vigilia frente al Fuego* · *Mañana sin Reloj en el Bosque*
-2. **Valle de Bravo** (`/hoteles/valle-de-bravo`) — *Horizonte Detenido* · *Refugio entre Pinos*
+1. **Ajusco** (`/hoteles/ajusco`) — *Escapada Romántica en la Montaña* · *Refugio Máster · Tiempo para Dos* · *Día de Pareja entre Bosque y Fuego*
+2. **Valle de Bravo** (`/hoteles/valle-de-bravo`) — *Velada Máster a la Luz de las Velas* · *Noche en Fogatero · Suite Premium* · *Horizonte en Kayak y Fogatada Orgánica* · *Cena de los Sentidos · Pacto Privado*
 3. **Tepoztlán** (`/hoteles/tepoztlan`) — *Ritual de Presente y Futuro* · *Jardín de las Promesas*
 4. **Frontera 49** (`/hoteles/frontera-49`) — *Pausa Urbana de Autor*
-5. **Centro Cultural Quinta Soledad** (`/hoteles/quinta-soledad`) — *Velada en los Jardines del Tiempo* · *Banquete Dominical de los Pactos*
+5. **Centro Cultural Quinta Soledad** (`/hoteles/quinta-soledad`) — *Velada Privada Bajo las Velas* · *Picnic del Tiempo al Aire Libre* · *Boda Petit · Pacto para Siempre*
 
 ## Invitaciones Digitales Personalizadas (Neon Postgres + Respaldo en URL)
 - **Generador de Concierge (`/generador`):** Protegido con PIN validado en servidor (`CONCIERGE_PIN`), historial en Neon Postgres, edición sin cambiar el enlace corto, selección múltiple de fechas, Modo Sorpresa con revelación programable y envío directo por WhatsApp.

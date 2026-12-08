@@ -525,7 +525,7 @@ export const FAQ_ITEMS = [
   {
     pregunta: "¿Qué pasa si solo tenemos libre el domingo 14 de febrero?",
     respuesta:
-      "Diseñamos alternativas específicamente para aprovechar que el 14 de febrero de 2027 cae en domingo. En CDMX (Frontera 49 en la Roma Norte y Centro Cultural Quinta Soledad en Tlalpan) pueden vivir experiencias gastronómicas, de mixología e históricas sin requerir hospedaje; y nuestras escapadas de carretera en Ajusco y Tepoztlán ofrecen esquemas con late checkout dominical a las 4:00 PM.",
+      "Diseñamos alternativas específicamente para aprovechar que el 14 de febrero de 2027 cae en domingo. En CDMX (Frontera 49 en la Roma Norte y Centro Cultural Quinta Soledad en Tlalpan) y en Ajusco («Día de Pareja entre Bosque y Fuego») pueden vivir experiencias gastronómicas, de cabalgata o jardín sin requerir hospedaje; y para quienes prefieren quedarse, Tepoztlán ofrece esquemas con late checkout dominical a las 4:00 PM.",
   },
   {
     pregunta: "¿Cómo recibo el regalo para dárselo a mi pareja antes del viaje?",

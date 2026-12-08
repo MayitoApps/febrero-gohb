@@ -152,7 +152,7 @@ export default function PassGeneratorClient() {
       hotel?: string;
       estado?: string;
       applySuggestedFolio?: boolean;
-    }) => {
+    }): Promise<string | undefined> => {
       setHistoryLoading(true);
       setHistoryError("");
       try {
@@ -169,7 +169,7 @@ export default function PassGeneratorClient() {
         });
         if (res.status === 401) {
           setIsUnlocked(false);
-          return;
+          return undefined;
         }
         const payload = (await res.json()) as {
           dbConfigured?: boolean;
@@ -182,7 +182,7 @@ export default function PassGeneratorClient() {
           setHistoryError(
             payload.error || "No se pudo consultar el historial de Neon."
           );
-          return;
+          return undefined;
         }
 
         const isConfigured = Boolean(payload.dbConfigured);
@@ -199,8 +199,10 @@ export default function PassGeneratorClient() {
             setFolio(payload.suggestedNextFolio);
           }
         }
+        return payload.suggestedNextFolio;
       } catch {
         setHistoryError("Error de red al consultar Neon Postgres.");
+        return undefined;
       } finally {
         setHistoryLoading(false);
       }
@@ -509,13 +511,14 @@ export default function PassGeneratorClient() {
     }
   };
 
-  const resetForNewPass = () => {
+  const resetForNewPass = (overrideFolio?: string) => {
     setEditingSlug(null);
     setSavedSlug(null);
     setSaveError("");
     setSaveFeedback("");
     setFolio(
-      dbConfigured ? suggestedNextFolio : generateSuggestedFolio()
+      overrideFolio ||
+        (dbConfigured ? suggestedNextFolio : generateSuggestedFolio())
     );
     setRemitente("");
     setDestinatario("");
@@ -558,6 +561,7 @@ export default function PassGeneratorClient() {
     nextStatus: PassStatus
   ) => {
     setBusyRowSlug(slug);
+    setHistoryError("");
     try {
       const res = await fetch(`/api/passes/${encodeURIComponent(slug)}`, {
         method: "PATCH",
@@ -568,7 +572,14 @@ export default function PassGeneratorClient() {
         setIsUnlocked(false);
         return;
       }
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        setHistoryError(data.error || "No se pudo actualizar el estado del pase.");
+        return;
+      }
       await fetchPassesHistory();
+    } catch {
+      setHistoryError("Error de red al actualizar el estado en Neon Postgres.");
     } finally {
       setBusyRowSlug(null);
     }
@@ -576,6 +587,9 @@ export default function PassGeneratorClient() {
 
   const handleDeletePass = async (slug: string) => {
     setBusyRowSlug(slug);
+    setHistoryError("");
+    const wasEditingDeleted = editingSlug === slug;
+    const isUneditedDraft = !editingSlug && !savedSlug && folio === suggestedNextFolio;
     try {
       const res = await fetch(`/api/passes/${encodeURIComponent(slug)}`, {
         method: "DELETE",
@@ -584,10 +598,19 @@ export default function PassGeneratorClient() {
         setIsUnlocked(false);
         return;
       }
-      if (editingSlug === slug) {
-        resetForNewPass();
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        setHistoryError(data.error || "No se pudo eliminar el pase en Neon Postgres.");
+        return;
       }
-      await fetchPassesHistory({ applySuggestedFolio: !editingSlug });
+      const nextSuggested = await fetchPassesHistory();
+      if (wasEditingDeleted) {
+        resetForNewPass(nextSuggested);
+      } else if (isUneditedDraft && nextSuggested) {
+        setFolio(nextSuggested);
+      }
+    } catch {
+      setHistoryError("Error de red al eliminar el pase en Neon Postgres.");
     } finally {
       setBusyRowSlug(null);
     }
@@ -735,7 +758,7 @@ export default function PassGeneratorClient() {
             {dbConfigured && (
               <button
                 type="button"
-                onClick={resetForNewPass}
+                onClick={() => resetForNewPass()}
                 className="inline-flex items-center gap-1.5 border border-bronce-antiguo/55 bg-verde-organico/45 px-3.5 py-2 font-mono text-[11px] uppercase tracking-widest text-bronce-antiguo transition-colors hover:bg-bronce-antiguo hover:text-tinta-archivo"
               >
                 <FilePlus2 className="h-3.5 w-3.5" />
@@ -783,7 +806,7 @@ export default function PassGeneratorClient() {
               {editingSlug && (
                 <button
                   type="button"
-                  onClick={resetForNewPass}
+                  onClick={() => resetForNewPass()}
                   className="border border-bronce-antiguo/40 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-papel-algodon/75 hover:border-bronce-antiguo hover:text-bronce-antiguo"
                 >
                   Salir de edición
